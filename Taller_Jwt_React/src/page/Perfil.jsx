@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate } from "react-router-dom"
+//import { useAuth } from '../context/Auth';
+import { Navigate, useNavigate } from "react-router-dom"
 import { API_BASE_URL } from '../config/apiConfig';
 
 function Perfil() {
@@ -9,7 +10,7 @@ function Perfil() {
   const [error, setError] = useState('');
 
   // Si necesitas el token para la petición, lo traes del contexto
-  const { token, logout} = useAuth(); 
+  const {token, logout} = useAuth(); 
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -50,18 +51,13 @@ function Perfil() {
     }
 
     logout();
-    navigate('.login')
+    navigate('/login')
   }
-
-  // Renderizado de prueba mientras cargan los datos
-  //if (error) return <p style={{ color: 'red' }}>Error: {error}</p>;
-  //if (!datosPerfil) return <p>Cargando perfil...</p>;
 
   return ( 
     <div>
         <div>
             <h2>Mi Perfil de Usuario</h2>
-            <button onClick={manejarLogOut}>Cerrar Sesion</button>
         </div>
 
         {error && <p>(error)</p>} 
@@ -73,9 +69,15 @@ function Perfil() {
                 <p>{datosPerfil.Usuario}</p>
                 <p>{datosPerfil.rol_detectado}</p>
                 <p>{datosPerfil.status}</p>
-                <pre>{JSON.stringify(datosPerfil, null, 2)}</pre>
+                {/* <pre>{JSON.stringify(datosPerfil, null, 2)}</pre> */}
             </div>
         )} 
+        <div style={{ display: 'flex',  gap: '15px', alignItems: 'center', marginTop: '20px', justifyContent: 'center'}}>
+          <button onClick={manejarLogOut} 
+                    style={{ padding: '10px', backgroundColor: '#00d2ff', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>Cerrar Sesion</button>
+            <button onClick={()=> navigate("/vehiculos")}
+                    style={{ padding: '10px', backgroundColor: '#00d2ff', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>Gestionar Vehiculos</button>
+        </div>
     </div>
   );
 }

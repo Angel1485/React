@@ -1,0 +1,135 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f7f5;
+  color: #1b3a2b;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0;
+  color: #4a6b5a;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Formulario */
+.punto-form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 24px;
+}
+
+.punto-form h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.punto-form input {
+  padding: 10px 12px;
+  border: 1px solid #cfdcd4;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.punto-form input:focus {
+  border-color: #2e8b57;
+}
+
+.punto-form button {
+  padding: 12px;
+  background: #2e8b57;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.punto-form button:hover:not(:disabled) {
+  background: #246b43;
+}
+
+.punto-form button:disabled {
+  background: #8fbfa6;
+  cursor: not-allowed;
+}
+
+/* Listado */
+.list-section h2 {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.punto-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #2e8b57;
+  transition: transform 0.2s;
+}
+
+.punto-card:hover {
+  transform: translateY(-2px);
+}
+
+.punto-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: #1b3a2b;
+}
+
+.punto-card p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #4a6b5a;
+}
+
+.error {
+  color: #c0392b;
+  font-weight: 600;
+}

@@ -5,6 +5,7 @@ import { API_BASE_URL } from '../config/apiConfig';
 function Registrar() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [password1, setPassword1] = useState('');
   const [rol, setRol] = useState('USER'); // Valor por defecto
   const [mensaje, setMensaje] = useState({ tipo: '', texto: '' });
   const [cargando, setCargando] = useState(false);
@@ -15,6 +16,8 @@ function Registrar() {
     e.preventDefault();
     setMensaje({ tipo: '', texto: '' });
     setCargando(true);
+
+    if(password == password1){
 
     try {
       const response = await fetch(`${API_BASE_URL}/auth/registrar`, {
@@ -42,7 +45,13 @@ function Registrar() {
       setMensaje({ tipo: 'error', texto: error.message });
       setCargando(false);
     }
+
+    
+     }else{
+    setMensaje({ tipo: 'error', texto: "Las contraseñas no coincide" });
+   }
   };
+ 
 
   return (
     <div style={{ padding: '20px', maxWidth: '350px', margin: 'auto', marginTop: '50px' }}>
@@ -63,6 +72,15 @@ function Registrar() {
           placeholder="Contraseña"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          required
+          style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}
+        />
+
+        <input
+          type="password"
+          placeholder="Confirmar Contraseña"
+          value={password1}
+          onChange={(e) => setPassword1(e.target.value)}
           required
           style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}
         />

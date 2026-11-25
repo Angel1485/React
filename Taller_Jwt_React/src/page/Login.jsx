@@ -6,6 +6,7 @@ import { API_BASE_URL } from '../config/apiConfig';
 function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+
   const [err, setErr] = useState('');
 
   const navigate = useNavigate();
@@ -58,6 +59,7 @@ function Login() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
+
         {err && <p style={{ color: 'red', fontSize: '12px' }}>{err}</p>}
         <button type="submit">Ingresar</button>
 
