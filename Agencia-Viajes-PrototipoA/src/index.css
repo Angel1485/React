@@ -1,0 +1,261 @@
+:root {
+  --primary: #0f3460;
+  --secondary: #16213e;
+  --dark: #1a1a2e;
+  --light: #f5f5f5;
+  --text: #333;
+  --danger: #e94560;
+  --success: #2ecc71;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f0f2f5; color: var(--text); }
+
+/* Layout */
+.app-layout { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem; background: var(--dark); color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 10;
+}
+.topbar h1 { font-size: 1.2rem; }
+.menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+.main-wrapper { display: flex; flex: 1; }
+.sidebar {
+  width: 250px; background: var(--secondary); color: white;
+  padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.sidebar nav { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.sidebar a { color: #ccc; text-decoration: none; padding: 0.75rem 1rem; border-radius: 8px; transition: 0.2s; }
+.sidebar a:hover { background: var(--primary); color: white; }
+.btn-logout {
+  background: var(--danger); color: white; border: none; padding: 0.75rem; border-radius: 8px; cursor: pointer; margin-top: auto;
+}
+.btn-logout:hover { background: #c0392b; }
+
+.content { flex: 1; padding: 2rem; overflow-y: auto; }
+
+/* Auth (Login/Register) */
+.auth-container {
+  max-width: 420px; margin: 5rem auto; padding: 2.5rem;
+  background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.auth-container h2 { color: var(--primary); margin-bottom: 0.5rem; }
+.auth-subtitle { color: #777; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.auth-container input {
+  width: 100%; padding: 0.85rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
+}
+.auth-container button {
+  width: 100%; padding: 0.85rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-bottom: 1rem;
+}
+.auth-container button:hover { background: var(--secondary); }
+.auth-link { text-align: center; font-size: 0.9rem; }
+.auth-link a { color: var(--primary); text-decoration: none; font-weight: bold; }
+.error { color: var(--danger); font-size: 0.85rem; display: block; margin-bottom: 1rem; }
+
+/* Dashboard Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.stat-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
+.stat-card h3 { color: #777; font-size: 1rem; margin-bottom: 0.5rem; }
+.stat-number { font-size: 2.2rem; font-weight: bold; color: var(--primary); }
+
+/* Reservas */
+.booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.booking-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); }
+.booking-card h3 { color: var(--primary); margin-bottom: 1rem; }
+.booking-card p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+.status { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-top: 0.5rem; }
+.status.paid { background: #d4edda; color: #155724; }
+.status.pending { background: #fff3cd; color: #856404; }
+.card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+
+.btn-primary { background: var(--primary); color: white; padding: 0.6rem 1rem; border-radius: 8px; text-decoration: none; font-size: 0.9rem; display: inline-block; }
+.btn-primary:hover { background: var(--secondary); }
+.btn-small { background: var(--success); color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-size: 0.85rem; border: none; cursor: pointer; }
+.btn-danger { background: var(--danger); color: white; padding: 0.5rem 1rem; border-radius: 6px; border: none; cursor: pointer; font-size: 0.85rem; }
+
+/* Formularios (Reserva y Pago) */
+.booking-form, .payment-form {
+  background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); max-width: 600px; margin-top: 1.5rem;
+}
+.booking-form label, .payment-form label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: var(--secondary); }
+.booking-form select, .booking-form input, .payment-form select, .payment-form input {
+  width: 100%; padding: 0.85rem; margin-bottom: 1.5rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
+}
+.booking-form button, .payment-form button {
+  width: 100%; padding: 0.85rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;
+}
+.booking-form button:hover, .payment-form button:hover { background: var(--secondary); }
+.total-box { background: #e8f4fd; padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 1.5rem; font-size: 1.2rem; color: var(--primary); }
+.warning { background: #fff3cd; color: #856404; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.payment-summary { background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; }
+
+/* Responsive (Móvil) */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .sidebar {
+    position: fixed; top: 60px; left: -250px; height: calc(100vh - 60px);
+    transition: left 0.3s ease; z-index: 100; width: 250px;
+  }
+  .sidebar.open { left: 0; box-shadow: 2px 0 10px rgba(0,0,0,0.3); }
+  .topbar h1 { display: none; }
+  .content { padding: 1rem; }
+  .stats-grid, .booking-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================
+   ESTILOS DE LA PÁGINA DE INICIO (HOME)
+   ========================================= */
+.home-container { font-family: 'Segoe UI', sans-serif; background: #f9f9f9; }
+
+.public-navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 4rem; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky; top: 0; z-index: 100;
+}
+.public-navbar h2 { color: var(--primary); margin: 0; }
+.public-navbar h2 span { color: var(--danger); font-size: 0.8rem; font-weight: normal; }
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
+.btn-login-nav {
+  background: white; padding: 0.6rem 1.2rem;
+  border-radius: 8px; text-decoration: none; font-weight: bold;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover;
+  height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 1rem;
+}
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+.hero-content p { font-size: 1.2rem; margin-bottom: 2rem; }
+
+/* Buscador */
+.search-bar {
+  background: white; padding: 1.5rem; border-radius: 12px;
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  max-width: 900px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.search-input-group { display: flex; flex-direction: column; text-align: left; flex: 1; min-width: 200px; }
+.search-input-group label { color: #555; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem; }
+.search-input-group input { padding: 0.8rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+.btn-search {
+  background: var(--danger); color: white; border: none; padding: 0.8rem 2rem;
+  border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; align-self: flex-end;
+  transition: 0.2s;
+}
+.btn-search:hover { background: #c0392b; }
+
+/* Promociones */
+.promotions-section { padding: 4rem 4rem; text-align: center; background: white; }
+.promotions-section h2 { color: var(--primary); margin-bottom: 2rem; font-size: 2rem; }
+.promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; margin: 0 auto; }
+.promo-card { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 3rem 2rem; border-radius: 12px; }
+.promo-card.secondary { background: linear-gradient(135deg, #e94560, #c0392b); }
+.promo-card h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+.btn-promo { background: white; color: var(--primary); border: none; padding: 0.6rem 1.5rem; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 1rem; }
+
+/* Destinos Populares */
+.destinations-section { padding: 4rem; background: #f4f6f9; text-align: center; }
+.destinations-section h2 { color: var(--primary); margin-bottom: 2rem; font-size: 2rem; }
+.destination-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.destination-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.destination-card:hover { transform: translateY(-5px); }
+.destination-card img { width: 100%; height: 200px; object-fit: cover; }
+.destination-info { padding: 1.5rem; text-align: left; }
+.destination-info h3 { color: var(--primary); margin-bottom: 0.5rem; }
+.btn-reservar { display: inline-block; margin-top: 1rem; background: var(--success); color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 6px; font-size: 0.9rem; }
+
+.public-footer { background: var(--dark); color: #aaa; text-align: center; padding: 2rem; font-size: 0.9rem; }
+
+/* =========================================
+   ESTILOS DEL NUEVO DASHBOARD VISUAL
+   ========================================= */
+.dashboard-header { background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.dashboard-header h2 { color: var(--primary); font-size: 1.8rem; }
+.dashboard-header p { color: #777; margin-top: 0.5rem; }
+
+.stat-card.visual { display: flex; align-items: center; gap: 1.5rem; text-align: left; }
+.stat-icon { font-size: 2.5rem; background: #e8f4fd; padding: 1rem; border-radius: 12px; }
+
+.inspiration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem; }
+.inspiration-card { height: 200px; border-radius: 12px; background-size: cover; background-position: center; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
+.inspiration-card:hover { transform: scale(1.02); }
+.inspiration-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 1.5rem; color: white; }
+.inspiration-overlay h4 { margin-bottom: 0.5rem; }
+.btn-small-light { background: rgba(255,255,255,0.9); color: var(--dark); padding: 0.4rem 0.8rem; border-radius: 4px; text-decoration: none; font-size: 0.8rem; font-weight: bold; }
+
+/* Responsive para el Home y Dashboard */
+@media (max-width: 768px) {
+  .public-navbar { padding: 1rem; flex-direction: column; gap: 1rem; }
+  .hero-content h1 { font-size: 2.2rem; }
+  .search-bar { flex-direction: column; }
+  .btn-search { width: 100%; }
+  .promotions-section, .destinations-section { padding: 2rem 1rem; }
+  .promo-grid { grid-template-columns: 1fr; }
+  .inspiration-grid { grid-template-columns: 1fr; }
+  .stat-card.visual { flex-direction: column; text-align: center; }
+}
+
+/* =========================================
+   BARRA DE NAVEGACIÓN INFERIOR (MÓVIL)
+   ========================================= */
+
+/* Ocultar por defecto en escritorio */
+.mobile-bottom-nav {
+  display: none; 
+}
+
+/* Mostrar solo en pantallas pequeñas */
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 200;
+    justify-content: space-around;
+    padding: 0.5rem 0;
+    /* Respetar el área segura en iPhones */
+    padding-bottom: env(safe-area-inset-bottom, 0.5rem); 
+  }
+
+  .mobile-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #888;
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    flex: 1;
+  }
+
+  .mobile-bottom-nav a .nav-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.2rem;
+  }
+
+  /* Color cuando la pestaña está activa */
+  .mobile-bottom-nav a.active {
+    color: var(--primary);
+  }
+
+  /* El menú hamburguesa ya no es necesario si tenemos la barra inferior, 
+     pero lo dejamos por si acaso. Sin embargo, ajustamos el contenido 
+     para que no quede oculto detrás de la nueva barra */
+  .content {
+    padding-bottom: 80px !important; 
+  }
+}
+
+/* Estilos para el menú activo en la barra lateral (Escritorio) */
+.sidebar a.active {
+  background: var(--primary);
+  color: white;
+}
