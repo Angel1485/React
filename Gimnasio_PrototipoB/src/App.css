@@ -1,0 +1,330 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: #f4f7f6; color: #333; }
+
+/* Layout */
+.app-layout { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: white; padding: 1rem 2rem; }
+.menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+.user-role { background: #334155; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem; }
+.main-wrapper { display: flex; flex: 1; }
+.sidebar { width: 260px; background: #0f172a; color: white; display: flex; flex-direction: column; padding: 1rem; }
+.sidebar nav { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.sidebar a { color: #94a3b8; text-decoration: none; padding: 0.75rem 1rem; border-radius: 8px; transition: all 0.2s; font-size: 0.95rem; }
+.sidebar a:hover, .sidebar a.active { background: #38bdf8; color: #0f172a; font-weight: bold; }
+.admin-divider { color: #64748b; font-size: 0.75rem; text-transform: uppercase; margin: 1rem 0 0.5rem; font-weight: bold; letter-spacing: 1px; }
+.btn-logout { background: #ef4444; color: white; border: none; padding: 0.75rem; border-radius: 8px; cursor: pointer; margin-top: auto; font-weight: bold; }
+.content { flex: 1; padding: 2rem; overflow-y: auto; }
+
+/* Login y Registro */
+.auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #0f172a, #1e293b); padding: 1rem; }
+.auth-card { background: white; padding: 3rem 2.5rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); width: 100%; max-width: 420px; }
+.auth-card h2 { color: #0f172a; text-align: center; margin-bottom: 0.5rem; }
+.auth-subtitle { text-align: center; color: #64748b; margin-bottom: 2rem; }
+.auth-card form { display: flex; flex-direction: column; gap: 1rem; }
+.auth-card input { padding: 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+.auth-card input:focus { outline: none; border-color: #38bdf8; }
+.btn-primary { background: #38bdf8; color: #0f172a; border: none; padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+.btn-primary:hover { background: #0ea5e9; }
+.error-msg { color: #ef4444; font-size: 0.85rem; text-align: center; }
+.auth-hint { font-size: 0.85rem; color: #94a3b8; text-align: center; margin-top: 1.5rem; }
+
+/* Dashboard y Generales */
+.section-title { color: #0f172a; margin-bottom: 1.5rem; font-size: 1.4rem; border-bottom: 2px solid #38bdf8; padding-bottom: 0.5rem; display: inline-block; }
+.dashboard-header { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 5px solid #38bdf8; }
+.stat-card.admin-card { border-left-color: #ef4444; }
+.stat-card.client-card { border-left-color: #22c55e; }
+.stat-card h4 { color: #64748b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.stat-number { font-size: 2rem; font-weight: bold; color: #0f172a; }
+.stat-detail { font-size: 1.2rem; font-weight: bold; color: #0f172a; }
+.stat-small { font-size: 0.85rem; color: #94a3b8; }
+.btn-link { color: #38bdf8; text-decoration: none; font-weight: bold; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block; }
+.quick-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.action-btn { background: white; color: #0f172a; text-decoration: none; padding: 1 }
+
+/* =========================================
+   TOASTS Y ANIMACIONES
+   ========================================= */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast { background: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 10px; font-weight: 500; animation: slideIn 0.3s ease-out; border-left: 5px solid #ccc; min-width: 250px; }
+.toast-success { border-left-color: #22c55e; color: #166534; }
+.toast-error { border-left-color: #ef4444; color: #991b1b; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* =========================================
+   MENÚ COLAPSABLE
+   ========================================= */
+.mobile-only { display: none; }
+.desktop-only { display: block; }
+
+/* Estado colapsado */
+.app-layout.sidebar-collapsed .sidebar { width: 80px; }
+.app-layout.sidebar-collapsed .sidebar .text,
+.app-layout.sidebar-collapsed .sidebar .admin-divider { display: none; }
+.app-layout.sidebar-collapsed .sidebar a,
+.app-layout.sidebar-collapsed .btn-logout { justify-content: center; padding: 0.75rem 0; }
+.app-layout.sidebar-collapsed .sidebar .icon { margin: 0; font-size: 1.5rem; }
+
+.sidebar { transition: width 0.3s ease; overflow: hidden; }
+.sidebar a, .btn-logout { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+
+@media (max-width: 768px) {
+  .mobile-only { display: block; }
+  .desktop-only { display: none; }
+  .app-layout.sidebar-collapsed .sidebar { width: 260px; }
+  .sidebar .text { display: inline !important; }
+}
+
+/* =========================================
+   PERFIL DE USUARIO
+   ========================================= */
+.perfil-container { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; max-width: 700px; }
+.perfil-header { display: flex; align-items: center; gap: 1.5rem; padding: 2rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+.perfil-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.perfil-info { flex: 1; }
+.perfil-info h3 { color: #0f172a; font-size: 1.5rem; margin-bottom: 0.2rem; }
+.perfil-info p { color: #64748b; margin-bottom: 0.5rem; }
+.badge-admin { background: #fee2e2; color: #991b1b; padding: 0.3rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+.perfil-detalles { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.detalle-item { display: flex; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.75rem; }
+.detalle-label { font-weight: bold; color: #475569; width: 150px; }
+.detalle-value { color: #0f172a; }
+.perfil-form { max-width: 100%; border-radius: 0; box-shadow: none; background: transparent; padding: 2rem; }
+.form-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+
+
+/* =========================================
+   UNIFICACIÓN DE BOTONES Y FORMULARIOS
+   ========================================= */
+.btn-primary, .btn-success, .btn-danger {
+  background: #38bdf8; /* Azul brillante */
+  color: #0f172a; /* Texto oscuro para contraste */
+  border: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px; /* Bordes redondeados */
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%; /* Ocupa todo el ancho en formularios */
+  text-align: center;
+  display: block;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover, .btn-success:hover, .btn-danger:hover {
+  background: #0ea5e9;
+  transform: translateY(-2px);
+}
+
+/* Si se usan varios botones en fila (como en el perfil) */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.form-actions button {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* Estilo para botones secundarios/cancelar */
+.btn-cancel {
+  background: #e2e8f0;
+  color: #475569;
+}
+.btn-cancel:hover { background: #cbd5e1; }
+
+/* =========================================
+   MEJORAS DE FORMULARIOS (Perfil, Asignación)
+   ========================================= */
+.form-card {
+  background: #f8fafc;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  max-width: 600px;
+}
+.form-card label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 1rem;
+}
+.form-card input, .form-card select, .form-card textarea {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+}
+.form-card input:focus, .form-card select:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* =========================================
+   CORRECCIÓN DE BOTONES (Evitar que se estiren)
+   ========================================= */
+/* Botón estándar (para tablas, tarjetas, etc) */
+.btn-primary {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  display: inline-block;
+  width: auto; /* No ocupa todo el ancho por defecto */
+  text-align: center;
+  text-decoration: none;
+}
+.btn-primary:hover { background: #0ea5e9; }
+
+/* Botón grande SOLO para formularios */
+.form-card .btn-primary {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+/* Botones de acción dentro de contenedores específicos */
+.form-actions button {
+  flex: 1;
+  width: 100%;
+  margin-top: 0;
+}
+.btn-cancel { background: #e2e8f0; color: #475569; }
+.btn-cancel:hover { background: #cbd5e1; }
+
+/* =========================================
+   ESTILOS DE TABLAS PROFESIONALES
+   ========================================= */
+.tabla-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  overflow-x: auto; /* Permite scroll si hay muchas columnas */
+  margin-top: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+/* Efecto cebra para las filas */
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+td {
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   ESTILOS DE MEMBRESÍAS COMO TARJETAS
+   ========================================= */
+.planes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.plan-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  border-color: #38bdf8;
+}
+
+.plan-card.active-plan {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+
+.plan-card h3 {
+  color: #0f172a;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.plan-price {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #38bdf8;
+  margin: 1rem 0;
+}
+
+.plan-price span {
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: normal;
+}
+
+.plan-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 2rem;
+  flex-grow: 1; /* Empuja el botón hacia abajo */
+}
+
+.plan-features li {
+  margin-bottom: 0.8rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* El botón dentro de la tarjeta de membresía */
+.plan-card .btn-primary {
+  width: 100%;
+  margin-top: auto;
+}
+.plan-card .btn-primary:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
