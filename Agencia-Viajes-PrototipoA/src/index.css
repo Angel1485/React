@@ -333,3 +333,20 @@ body { background-color: #f0f2f5; color: var(--text); }
   .app-layout.sidebar-collapsed .sidebar { width: 260px; }
   .sidebar .text { display: inline !important; }
 }
+
+.btn-login-nav {
+  background: var(--primary-color); /* El azul oscuro que tienes */
+  color: white !important; /* <--- ESTO FUERZA EL TEXTO BLANCO */
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+/* Si usas la clase btn-primary para ese botón, haz lo mismo aquí */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white !important; 
+  /* ... resto de tus estilos ... */
+}
