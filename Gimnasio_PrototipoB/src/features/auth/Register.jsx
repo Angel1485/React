@@ -12,10 +12,12 @@ export default function Register() {
 
   const validate = () => {
     const errs = {};
-    if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = 'Email inválido';
+    const emailLimpio = form.email.trim().toLowerCase();
+
+    if (!/\S+@\S+\.\S+/.test(emailLimpio)) errs.email = 'Email inválido';
     if (form.password.length < 6) errs.password = 'Mínimo 6 caracteres';
     if (form.password !== form.confirm) errs.confirm = 'Las contraseñas no coinciden';
-    if (users.some(u => u.email === form.email)) errs.email = 'Este correo ya está registrado';
+    if (users.some(u => u.email.trim().toLowerCase() === emailLimpio)) errs.email = 'Este correo ya está registrado';
     return errs;
   };
 
@@ -25,8 +27,15 @@ export default function Register() {
     setErrors(errs);
     
     if (Object.keys(errs).length === 0) {
-      setUsers([...users, { email: form.email, password: form.password, role: form.role }]);
-      showToast('¡Cuenta creada con éxito!', 'success');
+      // Guardamos el rol en minúsculas puras: 'client', 'trainer' o 'admin'
+      const nuevoUsuario = { 
+        email: form.email.trim().toLowerCase(), 
+        password: form.password, 
+        role: form.role.toLowerCase() 
+      };
+      
+      setUsers([...users, nuevoUsuario]);
+      showToast(`Cuenta de ${form.role} creada con éxito`, 'success');
       navigate('/login');
     }
   };
@@ -48,12 +57,17 @@ export default function Register() {
           {errors.confirm && <span className="error-msg">{errors.confirm}</span>}
 
           <label style={{ fontSize: '0.9rem', color: '#64748b', marginTop: '0.5rem' }}>Tipo de cuenta:</label>
-          <select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} style={{ padding: '0.85rem', border: '1px solid #cbd5e1', borderRadius: '8px', fontSize: '1rem', marginBottom: '1rem' }}>
-            <option value="client">💪 Cliente (Usuario del Gym)</option>
-            <option value="admin">👑 Administrador (Staff/Entrenador)</option>
+          <select 
+            value={form.role} 
+            onChange={e => setForm({ ...form, role: e.target.value })}
+            style={{ padding: '0.85rem', border: '1px solid #cbd5e1', borderRadius: '8px', fontSize: '1rem', marginBottom: '1rem' }}
+          >
+            <option value="client">Cliente</option>
+            <option value="trainer">Entrenador</option>
+            <option value="admin">Administrador</option>
           </select>
 
-          <button type="submit" className="btn-primary">Registrarse</button>
+          <button type="submit" className="btn-primary btn-block">Registrarse</button>
         </form>
         
         <p className="auth-hint" style={{ marginTop: '1.5rem' }}>

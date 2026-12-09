@@ -1,85 +1,58 @@
-import { useState } from 'react';
+import { useAuth } from '../../context/AuthContext';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
-import { useToast } from '../../context/ToastContext';
 
 export default function AsignacionEntrenamiento() {
-  const [cliente, setCliente] = useState('');
-  const [rutina, setRutina] = useState('');
-  const [entrenamientos, setEntrenamientos] = useLocalStorage('gym_entrenamientos', []);
-  const [users] = useLocalStorage('gym_users', []); // <-- Traemos los usuarios registrados
-  const { showToast } = useToast();
-
-  // Filtramos solo los que tienen el rol de 'client'
-  const clientesRegistrados = users.filter(u => u.role === 'client');
-
-  const handleAsignar = (e) => {
-    e.preventDefault();
-    if (!cliente || !rutina) return showToast('Selecciona un cliente y una rutina', 'error');
-    
-    const nuevo = { 
-      id: Date.now(), 
-      cliente, 
-      rutina, 
-      estado: 'Pendiente', 
-      fecha: new Date().toLocaleDateString() 
-    };
-    
-    setEntrenamientos([...entrenamientos, nuevo]);
-    showToast(`Rutina asignada a ${cliente}`, 'success');
-    setCliente(''); 
-    setRutina('');
-  };
+  const { user } = useAuth();
+  const [asignaciones] = useLocalStorage('gym_asignaciones', []);
+  
+  // Filtramos ESTRICTAMENTE las asignaciones donde este entrenador está involucrado
+  const misClientes = asignaciones.filter(a => 
+    a.entrenador.toLowerCase() === user?.name.toLowerCase()
+  );
 
   return (
-    <div>
-      <h2 className="section-title">Asignar Rutina a Cliente (Admin)</h2>
-      
-      <form className="form-card" onSubmit={handleAsignar}>
-        <label>Seleccionar Cliente:</label>
-        <select value={cliente} onChange={e => setCliente(e.target.value)}>
-          <option value="">-- Selecciona un cliente registrado --</option>
-          {clientesRegistrados.map(c => (
-            // Usamos el correo como value único y mostramos el nombre formateado
-            <option key={c.email} value={c.email.split('@')[0]}>
-              {c.email.split('@')[0]}
-            </option>
-          ))}
-        </select>
-        {clientesRegistrados.length === 0 && (
-          <p style={{color: '#ef4444', fontSize: '0.85rem', marginTop: '0.5rem'}}>
-            No hay clientes registrados aún. Pide a un cliente que cree su cuenta.
+    <div className="page-container">
+      <h2 className="section-title text-center">Mis Clientes y Rutinas</h2>
+      <p style={{ textAlign: 'center', color: '#64748b', marginBottom: '2rem' }}>
+        Aquí puedes ver los clientes que el administrador te ha asignado y las rutinas que deben seguir.
+      </p>
+
+      {misClientes.length === 0 ? (
+        <div className="form-card mx-auto">
+          <p style={{ textAlign: 'center', fontWeight: 'bold', color: '#64748b' }}>
+            Aún no tienes clientes asignados. El administrador debe asignarte uno.
           </p>
-        )}
-
-        <label>Tipo de Entrenamiento:</label>
-        <select value={rutina} onChange={e => setRutina(e.target.value)}>
-          <option value="">-- Selecciona --</option>
-          <option value="Hipertrofia - Fase 1">Hipertrofia - Fase 1</option>
-          <option value="Pérdida de Grasa - Cardio">Pérdida de Grasa - Cardio</option>
-          <option value="Fuerza Máxima - Powerlifting">Fuerza Máxima - Powerlifting</option>
-        </select>
-        
-        <button className="btn-primary" type="submit">Asignar Entrenamiento</button>
-      </form>
-
-      <h3 className="section-title" style={{ marginTop: '2rem' }}>Historial de Asignaciones</h3>
-      <div className="tabla-container">
-        <table>
-          <thead><tr><th>Cliente</th><th>Rutina</th><th>Estado</th><th>Fecha</th></tr></thead>
-          <tbody>
-            {entrenamientos.length > 0 ? entrenamientos.map(ent => (
-              <tr key={ent.id}>
-                <td style={{textTransform: 'capitalize'}}>{ent.cliente}</td>
-                <td>{ent.rutina}</td>
-                <td><span className={`badge ${ent.estado === 'Aceptado' ? 'badge-paid' : 'badge-pending'}`}>{ent.estado}</span></td>
-                <td>{ent.fecha}</td>
+        </div>
+      ) : (
+        <div className="tabla-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Rutina Asignada</th>
+                <th>Estado de Aceptación</th>
+                <th>Fecha</th>
               </tr>
-            )) : (
-              <tr><td colSpan="4" style={{textAlign: 'center', padding: '2rem'}}>No hay rutinas asignadas todavía.</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {misClientes.map((c) => (
+                <tr key={c.id}>
+                  <td data-label="Cliente" style={{ textTransform: 'capitalize', fontWeight: 'bold' }}>
+                    {c.cliente}
+                  </td>
+                  <td data-label="Rutina">{c.rutina}</td>
+                  <td data-label="Estado">
+                    <span className={`badge ${c.estado === 'Aceptado' ? 'badge-paid' : 'badge-pending'}`}>
+                      {c.estado}
+                    </span>
+                  </td>
+                  <td data-label="Fecha">{c.fecha}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

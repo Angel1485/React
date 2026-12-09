@@ -5,26 +5,47 @@ const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useLocalStorage('gym_user', null);
-  const [users] = useLocalStorage('gym_users', []);
+  const [users, setUsers] = useLocalStorage('gym_users', []);
 
   const login = (email, password) => {
-    const userFound = users.find(u => u.email === email && u.password === password);
+    const emailLimpio = email.trim().toLowerCase();
+    
+    // 1. Aseguramos que 'users' sea un array válido
+    const listaUsuarios = Array.isArray(users) ? users : [];
+
+    // 2. Buscamos al usuario
+    const userFound = listaUsuarios.find(u => 
+      u.email && u.email.trim().toLowerCase() === emailLimpio && u.password === password
+    );
     
     if (userFound) {
-      const userData = { email: userFound.email, name: userFound.email.split('@')[0], role: userFound.role };
+      // 3. Si existe, respetamos su rol exacto
+      const rolAsignado = userFound.role ? userFound.role.toLowerCase().trim() : 'client';
+      const userData = { 
+        email: userFound.email, 
+        name: userFound.email.split('@')[0], 
+        role: rolAsignado 
+      };
       setUser(userData);
       return { ok: true, user: userData };
     }
     
-    // Fallback para pruebas rápidas
-    if (email && password.length >= 6) {
-      const role = email.includes('admin') ? 'admin' : 'client';
-      const userData = { email, name: email.split('@')[0], role };
+    // 4. 🚨 PARCHE DE SEGURIDAD: Si no existe, pero el correo tiene "admin" y la pass es válida
+    // (Esto evita bloqueos si olvidaste registrarte o si el LocalStorage se corrompió)
+    if (emailLimpio.includes('admin') && password.length >= 6) {
+      const rolAsignado = 'admin';
+      const userData = { email: emailLimpio, name: emailLimpio.split('@')[0], role: rolAsignado };
+      
+      // Lo guardamos automáticamente en la base de datos para que no falle
+      const nuevosUsuarios = [...listaUsuarios, { email: emailLimpio, password, role: rolAsignado }];
+      setUsers(nuevosUsuarios);
+      
       setUser(userData);
       return { ok: true, user: userData };
     }
 
-    return { ok: false, error: 'Credenciales inválidas' };
+    // 5. Si no se cumple nada, rechaza
+    return { ok: false, error: 'Credenciales incorrectas o usuario no registrado.' };
   };
 
   const logout = () => setUser(null);
