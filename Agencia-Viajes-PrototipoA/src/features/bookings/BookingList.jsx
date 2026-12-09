@@ -1,21 +1,21 @@
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { Link } from 'react-router-dom';
+import { useToast } from '../../context/ToastContext';
 
 export default function BookingList() {
   const [bookings, setBookings] = useLocalStorage('agency_bookings', []);
+  const { showToast } = useToast();
 
   const eliminarReserva = (id) => {
-    if (window.confirm('¿Estás seguro de que deseas cancelar esta reserva?')) {
-      setBookings(bookings.filter(b => b.id !== id));
-      alert('Reserva cancelada correctamente.');
-    }
+    setBookings(bookings.filter(b => b.id !== id));
+    showToast('Reserva cancelada correctamente.', 'success');
   };
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <h2>Mis Reservas</h2>
-        <Link to="/app/reservas/nueva" className="btn-primary">+ Nueva Reserva</Link>
+        <Link to="/app/reservas/nueva" className="btn-primary">Nueva Reserva</Link>
       </div>
 
       {bookings.length === 0 ? (
@@ -34,9 +34,9 @@ export default function BookingList() {
               
               <div className="card-actions">
                 {!reserva.estado.includes('Pagado') && (
-                  <Link to="/app/pago" className="btn-small">Pagar ahora</Link>
+                  <Link to="/app/pago" className="btn-primary">Pagar ahora</Link>
                 )}
-                <button onClick={() => eliminarReserva(reserva.id)} className="btn-danger">
+                <button onClick={() => eliminarReserva(reserva.id)} className="btn-accent">
                   Cancelar
                 </button>
               </div>

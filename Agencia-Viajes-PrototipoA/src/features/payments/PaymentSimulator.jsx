@@ -1,29 +1,28 @@
 import { useState } from 'react';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useToast } from '../../context/ToastContext';
 
 export default function PaymentSimulator() {
   const [bookings, setBookings] = useLocalStorage('agency_bookings', []);
   const [selectedId, setSelectedId] = useState('');
   const [cardNumber, setCardNumber] = useState('');
   const [procesando, setProcesando] = useState(false);
+  const { showToast } = useToast();
 
   const reserva = bookings.find(b => b.id === Number(selectedId));
 
   const handlePay = (e) => {
     e.preventDefault();
-    if (!reserva) { alert('Selecciona una reserva'); return; }
+    if (!reserva) return showToast('Selecciona una reserva', 'error');
     if (cardNumber.replace(/\s/g, '').length < 16) {
-      alert('Ingresa un número de tarjeta válido (16 dígitos)');
-      return;
+      return showToast('Ingresa un número de tarjeta válido (16 dígitos)', 'error');
     }
 
     setProcesando(true);
     setTimeout(() => {
-      setBookings(prev =>
-        prev.map(b => b.id === reserva.id ? { ...b, estado: 'Pagado ✅' } : b)
-      );
+      setBookings(prev => prev.map(b => b.id === reserva.id ? { ...b, estado: 'Pagado' } : b));
       setProcesando(false);
-      alert('¡Pago simulado exitoso! Tu reserva está confirmada.');
+      showToast('Pago simulado exitoso. Reserva confirmada.', 'success');
       setCardNumber('');
       setSelectedId('');
     }, 1500);
@@ -32,15 +31,15 @@ export default function PaymentSimulator() {
   return (
     <div>
       <h2>Simulador de Pago</h2>
-      <p className="warning">⚠️ Este es un simulador. No se procesan pagos reales.</p>
+      <p className="warning">Este es un simulador. No se procesan pagos reales.</p>
 
-      <form onSubmit={handlePay} className="payment-form">
+      <form onSubmit={handlePay} className="payment-form form-card">
         <label>Selecciona tu reserva pendiente:</label>
         <select value={selectedId} onChange={e => setSelectedId(e.target.value)}>
-          <option value="">— Elegir reserva —</option>
-          {bookings.filter(b => b.estado !== 'Pagado ✅').map(b => (
+          <option value="">Elegir reserva</option>
+          {bookings.filter(b => b.estado !== 'Pagado').map(b => (
             <option key={b.id} value={b.id}>
-              {b.destino} — ${b.total} — {b.fecha}
+              {b.destino} - ${b.total} - {b.fecha}
             </option>
           ))}
         </select>
@@ -61,7 +60,7 @@ export default function PaymentSimulator() {
           maxLength={19}
         />
 
-        <button type="submit" disabled={procesando || !reserva}>
+        <button type="submit" className="btn-primary btn-block" disabled={procesando || !reserva}>
           {procesando ? 'Procesando...' : 'Pagar Ahora'}
         </button>
       </form>

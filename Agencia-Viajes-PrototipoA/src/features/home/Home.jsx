@@ -16,15 +16,15 @@ export default function Home() {
   const handleBuscar = (e) => {
     e.preventDefault();
     if (!origen || !destino || !fecha) {
-      alert('Por favor completa todos los campos para buscar tu vuelo.');
-      return;
+      // En el Home público no usamos Toast para no ensuciar la vista, 
+      // pero puedes poner un mensaje debajo del buscador si lo deseas.
+      return; 
     }
-    alert(`Buscando vuelos de ${origen} a ${destino} para el ${fecha}... (Simulación)`);
+    // Aquí iría la lógica de búsqueda
   };
 
   return (
     <div className="home-container">
-      {/* Barra de Navegación Pública */}
       <nav className="public-navbar">
         <div className="logo">
           <h2>Aviatur <span>Prototipo</span></h2>
@@ -32,11 +32,10 @@ export default function Home() {
         <div className="nav-links">
           <a href="#destinos">Destinos</a>
           <a href="#promociones">Promociones</a>
-          <Link to="/login" className="btn-login-nav">Ingresar</Link>
+          <Link to="/login" className="btn-primary">Ingresar</Link>
         </div>
       </nav>
 
-      {/* Hero Section con Buscador */}
       <header className="hero-section">
         <div className="hero-content">
           <h1>Reserva tu próxima aventura</h1>
@@ -45,53 +44,37 @@ export default function Home() {
           <form className="search-bar" onSubmit={handleBuscar}>
             <div className="search-input-group">
               <label>Origen</label>
-              <input 
-                type="text" 
-                placeholder="Ciudad de origen" 
-                value={origen} 
-                onChange={e => setOrigen(e.target.value)} 
-              />
+              <input type="text" placeholder="Ciudad de origen" value={origen} onChange={e => setOrigen(e.target.value)} />
             </div>
             <div className="search-input-group">
               <label>Destino</label>
-              <input 
-                type="text" 
-                placeholder="Ciudad de destino" 
-                value={destino} 
-                onChange={e => setDestino(e.target.value)} 
-              />
+              <input type="text" placeholder="Ciudad de destino" value={destino} onChange={e => setDestino(e.target.value)} />
             </div>
             <div className="search-input-group">
               <label>Fecha</label>
-              <input 
-                type="date" 
-                value={fecha} 
-                onChange={e => setFecha(e.target.value)} 
-              />
+              <input type="date" value={fecha} onChange={e => setFecha(e.target.value)} />
             </div>
-            <button type="submit" className="btn-search">Buscar Vuelos</button>
+            <button type="submit" className="btn-accent">Buscar Vuelos</button>
           </form>
         </div>
       </header>
 
-      {/* Sección de Promociones */}
       <section id="promociones" className="promotions-section">
         <h2>Promociones de temporada</h2>
         <div className="promo-grid">
           <div className="promo-card">
             <h3>Vuelos Nacionales</h3>
             <p>Hasta 30% de descuento en tiquetes.</p>
-            <button className="btn-promo">Ver más</button>
+            <button className="btn-primary">Ver más</button>
           </div>
           <div className="promo-card secondary">
             <h3>Paquetes Todo Incluido</h3>
             <p>Viaja a la playa con todo pagado.</p>
-            <button className="btn-promo">Ver más</button>
+            <button className="btn-primary">Ver más</button>
           </div>
         </div>
       </section>
 
-      {/* Destinos Populares */}
       <section id="destinos" className="destinations-section">
         <h2>Destinos Populares</h2>
         <div className="destination-grid">
@@ -101,17 +84,15 @@ export default function Home() {
               <div className="destination-info">
                 <h3>{dest.nombre}</h3>
                 <p>Desde <strong>${dest.precio}</strong></p>
-                <Link to="/login" className="btn-reservar">Reservar</Link>
+                <Link to="/login" className="btn-primary">Reservar</Link>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="public-footer">
         <p>© 2024 Aviatur Prototipo. Todos los derechos reservados.</p>
-        <p>Este es un sitio de demostración. No se procesan pagos reales.</p>
       </footer>
     </div>
   );

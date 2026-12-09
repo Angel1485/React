@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useToast } from '../../context/ToastContext';
 
 export default function Register() {
   const [form, setForm] = useState({ email: '', password: '', confirm: '' });
   const [errors, setErrors] = useState({});
   const [users, setUsers] = useLocalStorage('agency_users', []);
+  const { showToast } = useToast();
   const navigate = useNavigate();
 
   const validate = () => {
@@ -21,53 +23,39 @@ export default function Register() {
     e.preventDefault();
     const errs = validate();
     setErrors(errs);
+    
     if (Object.keys(errs).length === 0) {
       setUsers([...users, { email: form.email, password: form.password }]);
-      alert('Cuenta creada exitosamente. Ahora puedes iniciar sesión.');
+      showToast('Cuenta creada exitosamente. Ahora puedes iniciar sesión.', 'success');
       navigate('/login');
+    } else {
+      showToast('Por favor corrige los errores en el formulario', 'error');
     }
   };
 
   return (
     <div className="auth-container">
-      <h2>Crear Cuenta</h2>
-      <p className="auth-subtitle">Únete para empezar a viajar</p>
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Email"
-          value={form.email}
-          onChange={e => setForm({ ...form, email: e.target.value })}
-        />
-        {errors.email && <span className="error">{errors.email}</span>}
+      <div className="auth-card">
+        <h2>Crear Cuenta</h2>
+        <p className="auth-subtitle">Únete para empezar a viajar</p>
+        
+        <form onSubmit={handleSubmit}>
+          <input type="email" placeholder="Correo electrónico" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+          {errors.email && <span className="error-msg">{errors.email}</span>}
 
-        <input
-          type="password"
-          placeholder="Contraseña"
-          value={form.password}
-          onChange={e => setForm({ ...form, password: e.target.value })}
-        />
-        {errors.password && <span className="error">{errors.password}</span>}
+          <input type="password" placeholder="Contraseña" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} />
+          {errors.password && <span className="error-msg">{errors.password}</span>}
 
-        <input
-          type="password"
-          placeholder="Confirmar Contraseña"
-          value={form.confirm}
-          onChange={e => setForm({ ...form, confirm: e.target.value })}
-        />
-        {errors.confirm && <span className="error">{errors.confirm}</span>}
+          <input type="password" placeholder="Confirmar Contraseña" value={form.confirm} onChange={e => setForm({ ...form, confirm: e.target.value })} />
+          {errors.confirm && <span className="error-msg">{errors.confirm}</span>}
 
-        <button type="submit">Registrarse</button>
-      </form>
-      <p className="auth-link">¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></p>
-
-      {/* NUEVO: Botón para volver al Home */}
-      <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-        <Link to="/" style={{ color: '#777', fontSize: '0.9rem', textDecoration: 'none' }}>
-          ← Volver al inicio
-        </Link>
+          <button type="submit" className="btn-primary btn-block">Registrarse</button>
+        </form>
+        
+        <p className="auth-link">
+          ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
+        </p>
       </div>
-
     </div>
-    
   );
 }

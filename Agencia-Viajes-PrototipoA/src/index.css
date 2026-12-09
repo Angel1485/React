@@ -259,3 +259,77 @@ body { background-color: #f0f2f5; color: var(--text); }
   background: var(--primary);
   color: white;
 }
+
+/* =========================================
+   VARIABLES GLOBALES (Design System)
+   ========================================= */
+:root {
+  --primary-color: #0f3460; /* Azul oscuro principal */
+  --secondary-color: #16213e;
+  --accent-color: #e94560; /* Rojo/Rosa para acciones importantes */
+  --success-color: #22c55e;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --bg-light: #f8fafc;
+  --white: #ffffff;
+  
+  --border-radius: 8px;
+  --shadow-sm: 0 2px 5px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 15px rgba(0,0,0,0.1);
+  --transition: all 0.3s ease;
+}
+
+/* =========================================
+   BOTONES GLOBALES
+   ========================================= */
+.btn-primary, .btn-accent {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+.btn-primary:hover { background-color: var(--secondary-color); }
+
+.btn-accent {
+  background-color: var(--accent-color);
+  color: var(--white);
+}
+.btn-accent:hover { filter: brightness(0.9); }
+
+/* Formato de ancho completo para formularios */
+.btn-block { width: 100%; display: block; }
+
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast { padding: 1rem 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow-md); font-weight: 500; animation: slideIn 0.3s ease-out; border-left: 5px solid; background: var(--white); }
+.toast-success { border-left-color: var(--success-color); color: var(--success-color); }
+.toast-error { border-left-color: var(--accent-color); color: var(--accent-color); }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.mobile-only { display: none; }
+.desktop-only { display: block; }
+
+.app-layout.sidebar-collapsed .sidebar { width: 80px; }
+.app-layout.sidebar-collapsed .sidebar .text { display: none; }
+.app-layout.sidebar-collapsed .sidebar a { justify-content: center; }
+.app-layout.sidebar-collapsed .sidebar .icon { font-size: 1.2rem; font-weight: bold; }
+
+.sidebar { transition: width 0.3s ease; overflow: hidden; }
+.sidebar a { display: flex; align-items: center; gap: 15px; }
+
+@media (max-width: 768px) {
+  .mobile-only { display: block; }
+  .desktop-only { display: none; }
+  .app-layout.sidebar-collapsed .sidebar { width: 260px; }
+  .sidebar .text { display: inline !important; }
+}

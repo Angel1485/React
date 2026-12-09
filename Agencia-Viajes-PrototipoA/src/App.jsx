@@ -8,21 +8,17 @@ import Dashboard from './features/dashboard/Dashboard';
 import BookingList from './features/bookings/BookingList';
 import NewBooking from './features/bookings/NewBooking';
 import PaymentSimulator from './features/payments/PaymentSimulator';
-import Home from './features/home/Home'; // <-- Importamos la nueva página
+import Home from './features/home/Home';
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Ruta Pública: Página de Inicio */}
           <Route path="/" element={<Home />} />
-          
-          {/* Rutas de Autenticación */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           
-          {/* Rutas Protegidas (Dashboard, etc.) */}
           <Route path="/app" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
             <Route index element={<Navigate to="/app/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
